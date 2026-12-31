@@ -1,0 +1,44 @@
+name: Brute Force Detection
+
+description: >
+  Detects multiple failed login attempts within a short time period.
+  This rule helps identify brute force attacks against user accounts.
+
+enabled: true
+
+rule_type: index_threshold
+
+index:
+  - intern-logs-*
+
+time_window:
+  size: 5
+  unit: minutes
+
+aggregation:
+  type: count
+
+threshold:
+  operator: ">"
+  value: 5
+
+condition:
+  field: event.action
+  match: failed_login
+
+severity: medium
+
+risk_score: 50
+
+schedule:
+  interval: 1m
+
+actions:
+  - type: log
+    message: "Brute Force Detection Alert Triggered"
+
+tags:
+  - Security
+  - Authentication
+  - BruteForce
+  - SIEM
